@@ -1,4 +1,4 @@
-add Oxalin's Thanes Valley to the project map
+add Oxalin's Thames Valley & Keizar's Worcester to the project map
 
 
 Development History
@@ -18,6 +18,18 @@ The structure is as follows:-
 -------------------------------------------------------------------------------
 
 1) Future change suggestions from users:
+
+#132 From Mohan on 16/12/26 01:25
+not have the cancel button right next to the save entry button *or* pressing the enter/return key does the same thing as pressing save entry. many times in the making of my most recent project i intended to press save and instead pressed cancel. not too much of a time loss, but very annoying after the third time.
+
+Albert 16/12/26 11:47
+ can understand the frustration but it's possible to use the keyboard shortcut 'CTRL+ S' (to save a session during operation) instead of clicking the 'save' button.  I would prefer not to change the button positions in case it created more problems due to people being familiar with the current layout. 
+
+#131 from uncausedcandy48 on 26/11/26 09:28
+Turntables
+
+Albert 26/11/26 11:57
+There is no need for these except for visual effect as trains can change direction both under timetable control and manually.
 
 #130 from josco via discord on 28/09/26 13:19
 I have just started to revisit and use the train failures function. I address the failures via the repair the train menu link rather than using the standby train function. Is it possible for ROS to give a time limit for the repair of the train?
@@ -1137,6 +1149,8 @@ Multi-player facility over the internet.
 4. See ticket #118 on discord from Mohan 290426 05:12 (saved in railway-dot-exe folder): The bug is that when I right click on a train while its position is being updated, the game hangs and my mouse becomes a spinning beach ball - couldn't reproduce it.
 
 5. See ticket #119 on discord from Mohan 270526 05:17 (saved in railway-dot-exe folder): "green signal remains after red route has been locked" message. Similar problem to mod for version 2.9.2 but that solved, this still to solve - couldn't reproduce it.
+
+6. With Oxalin's Croydon Tramlink it isn't possible to set a route from Sandilands to Addiscombe if a route is set in the opposite direction and the points at 50-29 are set towards Lloyd Park.  Single stepping showed that the program didn't automatically attempt to find a route with the points set correctly as it should.  The reason isn't known at this stage and I'm reluctant to interfere as this routine is very complex.  The route can be set if the points are manually set correctly first, and that is probably the best workaround.
 
 -------------------------------------------------------------------------------
 

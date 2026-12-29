@@ -10609,9 +10609,9 @@ void TTrainController::Operate(int Caller)
                 }
                 else
                 {
-                    if(!AVEntryPtr->SignallerControl)
-                    {
-                        LogActionError(26, Train.HeadCode, "", FailUnexpectedExitRailway, Loc);
+                    if((!AVEntryPtr->SignallerControl) && (AVEntryPtr->FormatType != FinRemHere))  //SignallerControl is only true for trains created with 'S' at the end
+                    {                                                                              //added 28/12/26 in response to Layham Lexton's query in discord
+                        LogActionError(26, Train.HeadCode, "", FailUnexpectedExitRailway, Loc);    //'project talk' channel on 25/12/26 at 11:11 +see my response at 11:41
                         Train.SendMissedActionLogs(2, -2, AVEntryPtr);
                         // -2 is marker for send messages for all remaining actions except Fer if present
                     }

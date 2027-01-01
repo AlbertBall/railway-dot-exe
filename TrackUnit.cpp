@@ -18872,6 +18872,16 @@ bool TOneRoute::SetRearwardsSignalsReturnFalseForTrainInRear(int Caller, int &At
                     Attribute = 0;
                 }
             }
+//now check if the route element is cancelled and if so set the attribute to 0 so first signal behind the cancelled route is red
+//added for v2.23.5 after Mohan's error reported on discord ticket 130 when setting rearward signals failed to recognise a locked route
+            TPrefDirElement PDE; //not used
+            int LVN; //LockedVectorNumber - not used
+            if(AllRoutes->IsElementInLockedRouteGetPrefDirElementGetLockedVectorNumber(1, PrefDirPtr->TrackVectorPosition, PrefDirPtr->XLinkPos, PDE, LVN))
+            {
+                {
+                    Attribute = 0;
+                }
+            }
 // now set signals, but skip the first position if it's a signal on an unrestricted route and truncating - otherwise the truncated signal
 // counts as the first red and the next rearwards signal becomes yellow, although it's the first in the route
             if(PrefDirPtr->Config[PrefDirPtr->XLinkPos] == Signal)
